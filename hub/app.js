@@ -45,11 +45,11 @@
     grammar.querySelector('.open-button').innerHTML = available ? 'Open Grammar Lab <span aria-hidden="true">→</span>' : '🔒 Coming soon';
     grammar.querySelector('p').textContent = available ? 'Build sentences with confidence.' : 'New grammar activities are on their way.';
     $('vocabulary-new').hidden = selectedUnit !== 3;
-    $('grammar-new').hidden = selectedUnit !== 3;
+    $('grammar-new').hidden = true;
     const dates = {
       1: { vocabulary: ['2026-10-25', 'Oct 25, 2026'], grammar: ['2026-10-25', 'Oct 25, 2026'] },
       2: { vocabulary: ['2026-11-03', 'Nov 3, 2026'], grammar: ['2026-11-05', 'Nov 5, 2026'] },
-      3: { vocabulary: ['2026-11-23', 'Nov 23, 2026'], grammar: ['2026-11-23', 'Nov 23, 2026'] }
+      3: { vocabulary: ['2026-11-29', 'Nov 29, 2026'], grammar: ['2026-11-23', 'Nov 23, 2026'] }
     };
     for (const lab of ['vocabulary', 'grammar']) {
       const label = $(lab + '-updated'), date = dates[selectedUnit][lab];

@@ -42,12 +42,12 @@
     <div class="section-title"><h2>🎮 Word Games</h2><p>Choose a game and try five words.</p></div>
     <div class="games-grid">
       <button class="activity guess game-card" type="button" onclick="openActivity('guess')"><span class="tag">5 WORDS</span><span class="icon">🕵️</span><h3>Guess the Word</h3><p>Read the clues and type the answer.</p></button>
-      <button class="activity detective game-card" type="button" onclick="openActivity('detective')"><span class="new-badge">NEW</span><span class="tag">5 WORDS</span><span class="icon">🔎</span><h3>Word Detective</h3><p>Choose letters to uncover the mystery word!</p></button>
+      <button class="activity detective game-card" type="button" onclick="openActivity('detective')"><span class="tag">5 WORDS</span><span class="icon">🔎</span><h3>Word Detective</h3><p>Choose letters to uncover the mystery word!</p></button>
     </div>
   </section>
   <section id="detectiveScreen" class="panel activity-screen">
     <button class="back-btn" type="button" onclick="openActivity('games')">⬅️ Back to Word Games</button>
-    <div class="section-title"><h2>🔎 Word Detective <span class="tag">NEW</span></h2><p>Choose letters to uncover the word. You have six stars for each word. A wrong letter uses one star. Need help? Word Hint reveals a letter; Meaning Hint shows the meaning. You can also use your keyboard.</p></div>
+    <div class="section-title"><h2>🔎 Word Detective </h2><p>Choose letters to uncover the word. You have six stars for each word. A wrong letter uses one star. Need help? Word Hint reveals a letter; Meaning Hint shows the meaning. You can also use your keyboard.</p></div>
     <div class="progress"><span id="detectiveCount"></span><span id="detectiveScore"></span></div>
     <div id="detectivePlay">
       <div class="actions"><button id="detectiveWordHint" class="action shuffle" type="button" onclick="revealDetectiveLetter()">🔤 Word Hint</button><button id="detectiveMeaningHint" class="action hint" type="button" aria-controls="detectiveClue" aria-expanded="false" onclick="toggleDetectiveMeaning()">💡 Meaning Hint</button></div>
