@@ -87,6 +87,7 @@
       if(id==='home')parent=link(document.body.dataset.topic === 'Past Simple' ? '📚 Unit 2 Grammar Topics' : '📚 Grammar Lab','unit-'+unit+'/grammar/index.html');
       else if(id==='quiz'||(id==='quizResult'&&document.body.dataset.topic==='Past Simple'))parent=action(document.body.dataset.topic==='Past Simple'?'🎯 Back to Multiple Choice':'🎯 Multiple Choice',()=>run('openScreen','mc'));
       else if(['jumble','changeSentence','build'].includes(id))parent=action('🧩 Build the Sentence',()=>run('openScreen','buildMenu'));
+      else if(id==='spinner')parent=action('🎡 Spinner Games',()=>run('openScreen','spinnerMenu'));
       else parent=action('🎮 Activities',()=>run('openScreen','home'));
     }
     if(page==='revision-unit2'){

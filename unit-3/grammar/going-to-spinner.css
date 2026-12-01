@@ -23,8 +23,21 @@
 .spin-dialog .action{min-height:48px}.spin-answer{margin-top:18px;background:#fff;border:2px solid #cfe3d7;border-radius:18px;padding:18px}
 #spin-answer-label{font-size:12px;font-weight:bold;letter-spacing:.04em;color:#526b60}
 #spin-answer-text{font-size:clamp(21px,3vw,27px);font-weight:bold;color:#285a42;margin:8px 0;line-height:1.5}
-#spin-next{display:block;margin:22px auto 0;min-width:180px}
-#spin-remove{display:block;margin:16px auto 0;background:#ffe2e5;color:#803647;font-size:15px}
+.spinner-menu-grid .activity-card{width:100%;margin:0}
+.question-wheel.many-questions .question-wheel-label{width:10%;margin-left:-5%;margin-top:-21px}
+.question-wheel.many-questions .question-wheel-label b{font-size:clamp(14px,4.8cqi,22px)}
+.question-wheel.many-questions .question-wheel-label span{font-size:clamp(10px,3.5cqi,16px);margin-top:1px}
+.spin-question-context{background:#fff7df;border:2px solid #f0dfb0;border-radius:18px;padding:18px;text-align:left;white-space:pre-line;line-height:1.65;font-size:18px}
+.spin-question-context.spin-word-clues{background:#e8efff;border-color:#c8d6f0;text-align:center;font-size:clamp(20px,3vw,25px);font-weight:bold;line-height:1.8}
+.spin-follow-up{font-size:15px;color:#52627b;font-weight:normal}
+.spin-decisions{margin-top:24px;padding-top:18px;border-top:2px dashed #d9cbed}.spin-decisions>p{font-size:17px;font-weight:bold}
+.spin-decision-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.spin-decision-buttons button{font:inherit;cursor:pointer;border:2px solid;border-radius:20px;padding:16px 10px;min-width:0;box-shadow:0 4px 0 #203c5918;transition:transform .15s}
+.spin-decision-buttons button:hover{transform:translateY(-3px)}
+#spin-keep{background:linear-gradient(140deg,#dcf4cf,#cceee5);border-color:#a7d2ac;color:#285740}
+#spin-remove{background:linear-gradient(140deg,#ffe4c8,#ffd8e1);border-color:#e5b5aa;color:#783e4c}
+.spin-decision-icon{display:block;font-size:35px;line-height:1.2;margin-bottom:8px}.spin-decision-buttons strong{display:block;font-size:23px}.spin-decision-buttons small{display:block;font-size:14px;margin-top:4px}
+#spin-decisions[hidden],#spin-question-context[hidden],#spin-follow-up[hidden]{display:none}
 @keyframes question-arrive{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:500px){.question-wheel{border-width:5px}.question-wheel-label{margin-top:-17px}.spin-dialog{padding:40px 18px 24px;border-radius:24px}.spin-question-icon{font-size:44px}.spin-intro p{font-size:16px}}
+@media(max-width:500px){.question-wheel{border-width:5px}.question-wheel-label{margin-top:-17px}.spin-dialog{padding:40px 18px 24px;border-radius:24px}.spin-question-icon{font-size:44px}.spin-intro p{font-size:16px}.spin-decision-buttons{gap:10px}.spin-decision-buttons strong{font-size:20px}.spin-decision-buttons small{font-size:12px}.spin-question-context{padding:14px;font-size:17px}}
 @media(prefers-reduced-motion:reduce){.spin-dialog[open]{animation:none}}
