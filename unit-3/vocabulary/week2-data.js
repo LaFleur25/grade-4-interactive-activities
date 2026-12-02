@@ -1,4 +1,4 @@
-// Week 8 · Going to for future plans. Meanings supplied by the teacher.
+// Week 2 · Going to for future plans. Meanings supplied by the teacher.
 const vocab = [
   {word:'Artist', meaning:'A person who makes art, such as drawings, paintings, or sculptures.', example:'I am going to be an artist and make sculptures.'},
   {word:'Musician', meaning:'A person who plays a musical instrument or makes music.', example:'He is going to be a musician and play the guitar.'},

@@ -1,4 +1,4 @@
-/* Original A2 Flyers-oriented practice. Images are shared with Week 8 vocabulary. */
+/* Original A2 Flyers-oriented practice. Images are shared with Week 2 vocabulary. */
 window.GOING_TO_JUMBLED = [
   ['Build the plan. Think about who, what and where.', 'My friends are going to make a model of a castle tomorrow.', {time:'tomorrow', tip:'My friends is plural: start with the subject, then are going to.'}],
   ['Build the question about a place.', 'Where is your sister going to take pictures this weekend?', {time:'this weekend', tip:'A place question starts Where + is + your sister.'}],
