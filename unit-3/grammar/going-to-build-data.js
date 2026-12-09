@@ -3,11 +3,11 @@ window.GOING_TO_JUMBLED = [
   ['Build the plan. Think about who, what and where.', 'My friends are going to make a model of a castle tomorrow.', {time:'tomorrow', tip:'My friends is plural: start with the subject, then are going to.'}],
   ['Build the question about a place.', 'Where is your sister going to take pictures this weekend?', {time:'this weekend', tip:'A place question starts Where + is + your sister.'}],
   ['Build a negative plan with a reason.', 'We are not going to play outside because it is raining.', {tip:'Keep not after are. The because part explains the reason.'}],
-  ['Build the plan with two actions.', 'I am going to visit the museum and draw my favourite animal.', {alternatives:['I am going to draw my favourite animal and visit the museum.'], tip:'One going to can introduce both actions: visit … and draw ….'}],
+  ['Build the plan with two actions.', 'I am going to sing and dance at the party.', {time:'at the party', alternatives:['I am going to dance and sing at the party.'], tip:'Use am going to once, then join the two actions with and.'}],
   ['Build a question about two people.', 'Are Tom and Jane going to sing in the school show tonight?', {time:'tonight', tip:'Tom and Jane need Are at the beginning of the question.'}],
   ['Build the plan about a future job.', 'My brother is going to be a photographer when he grows up.', {alternatives:['When he grows up my brother is going to be a photographer.'], tip:'Use be after going to. Keep when he grows up together.'}],
   ['Build the plan. Include the time and place.', 'They are going to have a picnic near the river next Sunday.', {time:'next Sunday', tip:'The place is near the river. The time is next Sunday.'}],
-  ['Build the negative plan. Keep both actions.', 'Ella is not going to sing or dance in the concert tomorrow.', {time:'tomorrow', tip:'Is not going to applies to both actions joined by or.'}],
+  ['Build the negative plan. Keep both actions.', 'Ella is not going to sing or dance in the concert tomorrow.', {time:'tomorrow', alternatives:['Ella is not going to dance or sing in the concert tomorrow.'], tip:'Is not going to applies to both actions joined by or.'}],
   ['Build the question about a time.', 'What time are we going to meet our friends at the station?', {tip:'Start What time + are + we. At the station is the place.'}],
   ['Build a plan with a reason.', 'I am going to take my camera because I want to photograph birds.', {tip:'The plan is taking the camera. Because introduces the reason.'}],
   ['Build the plan with a longer subject.', 'The children in my class are going to paint a big poster.', {tip:'The whole subject is The children in my class. It needs are.'}],
@@ -23,14 +23,164 @@ window.GOING_TO_JUMBLED = [
 ];
 
 window.GOING_TO_PICTURES = [
-  ['Use the crossed-out plan to make a negative sentence.', 'Jane is not going to sing in the school show tomorrow.', {mode:'negative', image:'singer', alt:'A singer holding a microphone on stage.', subject:'Jane', source:'Jane is going to sing in the school show tomorrow.', time:'tomorrow', extra:['does','singing'], tip:'Jane needs is. Put not after is, and use sing after going to.'}],
-  ['Use the crossed-out plan to make a negative sentence.', 'Tom is not going to play the guitar at the concert tonight.', {mode:'negative', image:'musician', alt:'A musician playing an acoustic guitar.', subject:'Tom', source:'Tom is going to play the guitar at the concert tonight.', time:'tonight', extra:['are','playing'], tip:'Keep the place and time. Change is going to into is not going to.'}],
-  ['Ask a yes/no question about this plan.', 'Are Tom and Jane going to take pictures of the animals at the zoo tomorrow?', {mode:'question', image:'photographer', alt:'A photographer taking pictures with a camera.', subject:'Tom and Jane', source:'Tom and Jane are going to take pictures of the animals at the zoo tomorrow.', time:'tomorrow', extra:['does','taking'], tip:'Tom and Jane are two people. Move are before the whole subject.'}],
-  ['Use the crossed-out plan to make a negative sentence.', 'My sister is not going to design a dress for the school show.', {mode:'negative', image:'designer', alt:'A designer drawing a dress beside a mannequin.', subject:'My sister', source:'My sister is going to design a dress for the school show.', extra:['does','designs'], tip:'My sister needs is, not does. Use the base verb design.'}],
-  ['Ask a yes/no question about this plan.', 'Is Ben going to paint a picture of the mountains this weekend?', {mode:'question', image:'painter', alt:'A painter painting mountains on a canvas.', subject:'Ben', source:'Ben is going to paint a picture of the mountains this weekend.', time:'this weekend', extra:['does','paints'], tip:'Start Is Ben going to. Keep of the mountains with a picture.'}],
-  ['Use the crossed-out plan to make a negative sentence.', 'I am not going to write a story about a dragon tonight.', {mode:'negative', image:'author', alt:'An author writing a story in a notebook.', subject:'I', source:'I am going to write a story about a dragon tonight.', time:'tonight', extra:['is','writing'], tip:'With I, use am not going to. About a dragon describes the story.'}],
-  ['Ask a yes/no question about this plan.', 'Are Mia and Lily going to dance on the stage next Friday?', {mode:'question', image:'dancer', alt:'A dancer practising a dance.', subject:'Mia and Lily', source:'Mia and Lily are going to dance on the stage next Friday.', time:'next Friday', extra:['is','dancing'], tip:'Use Are before Mia and Lily. Use dance, not dancing, after going to.'}],
-  ['Use the crossed-out plan to make a negative sentence.', 'Jack is not going to act in the school play on Monday.', {mode:'negative', image:'actor', alt:'An actor playing a royal character on stage.', subject:'Jack', source:'Jack is going to act in the school play on Monday.', time:'on Monday', extra:['does','acting'], tip:'Jack needs is not going to. Keep in the school play together.'}],
-  ['Ask a yes/no question about this plan.', 'Is your brother going to make a cartoon about animals next week?', {mode:'question', image:'animator', alt:'An animator drawing a cartoon rabbit using a tablet.', subject:'Your brother', source:'Your brother is going to make a cartoon about animals next week.', time:'next week', extra:['are','making'], tip:'Your brother is one person. Start Is your brother going to make.'}],
-  ['Use the crossed-out plan to make a negative sentence.', 'We are not going to make a sculpture for the museum tomorrow.', {mode:'negative', image:'artist', alt:'An artist shaping a clay sculpture.', subject:'We', source:'We are going to make a sculpture for the museum tomorrow.', time:'tomorrow', extra:['is','making'], tip:'We needs are not going to. The base verb is make.'}]
+  [
+    "Make a negative sentence.",
+    "Nora is not going to sing at the festival.",
+    {
+      "mode": "negative",
+      "image": "singer",
+      "subject": "Nora",
+      "source": "Nora is going to sing at the festival.",
+      "alt": "An illustration of the activity in the plan: singer.",
+      "extra": [
+        "does",
+        "doing"
+      ],
+      "tip": "Put not after am, is or are."
+    }
+  ],
+  [
+    "Make a negative sentence.",
+    "Hugo is not going to play the guitar on Friday.",
+    {
+      "mode": "negative",
+      "image": "musician",
+      "subject": "Hugo",
+      "source": "Hugo is going to play the guitar on Friday.",
+      "alt": "An illustration of the activity in the plan: musician.",
+      "extra": [
+        "does",
+        "doing"
+      ],
+      "tip": "Put not after am, is or are."
+    }
+  ],
+  [
+    "Make a yes/no question.",
+    "Is Sofia going to take pictures in the garden?",
+    {
+      "mode": "question",
+      "image": "photographer",
+      "subject": "Sofia",
+      "source": "Sofia is going to take pictures in the garden.",
+      "alt": "An illustration of the activity in the plan: photographer.",
+      "extra": [
+        "does",
+        "doing"
+      ],
+      "tip": "Move am, is or are before the subject."
+    }
+  ],
+  [
+    "Make a negative sentence.",
+    "Grace is not going to design a hat for her friend.",
+    {
+      "mode": "negative",
+      "image": "designer",
+      "subject": "Grace",
+      "source": "Grace is going to design a hat for her friend.",
+      "alt": "An illustration of the activity in the plan: designer.",
+      "extra": [
+        "does",
+        "doing"
+      ],
+      "tip": "Put not after am, is or are."
+    }
+  ],
+  [
+    "Make a yes/no question.",
+    "Is Oliver going to paint a picture of the sea?",
+    {
+      "mode": "question",
+      "image": "painter",
+      "subject": "Oliver",
+      "source": "Oliver is going to paint a picture of the sea.",
+      "alt": "An illustration of the activity in the plan: painter.",
+      "extra": [
+        "does",
+        "doing"
+      ],
+      "tip": "Move am, is or are before the subject."
+    }
+  ],
+  [
+    "Make a negative sentence.",
+    "Alice is not going to write a book about space.",
+    {
+      "mode": "negative",
+      "image": "author",
+      "subject": "Alice",
+      "source": "Alice is going to write a book about space.",
+      "alt": "An illustration of the activity in the plan: author.",
+      "extra": [
+        "does",
+        "doing"
+      ],
+      "tip": "Put not after am, is or are."
+    }
+  ],
+  [
+    "Make a yes/no question.",
+    "Are the girls going to dance at the party?",
+    {
+      "mode": "question",
+      "image": "dancer",
+      "subject": "The girls",
+      "source": "The girls are going to dance at the party.",
+      "alt": "An illustration of the activity in the plan: dancer.",
+      "extra": [
+        "does",
+        "doing"
+      ],
+      "tip": "Move am, is or are before the subject."
+    }
+  ],
+  [
+    "Make a negative sentence.",
+    "Harry is not going to act in a funny film.",
+    {
+      "mode": "negative",
+      "image": "actor",
+      "subject": "Harry",
+      "source": "Harry is going to act in a funny film.",
+      "alt": "An illustration of the activity in the plan: actor.",
+      "extra": [
+        "does",
+        "doing"
+      ],
+      "tip": "Put not after am, is or are."
+    }
+  ],
+  [
+    "Make a yes/no question.",
+    "Is Oscar going to make a cartoon about robots?",
+    {
+      "mode": "question",
+      "image": "animator",
+      "subject": "Oscar",
+      "source": "Oscar is going to make a cartoon about robots.",
+      "alt": "An illustration of the activity in the plan: animator.",
+      "extra": [
+        "does",
+        "doing"
+      ],
+      "tip": "Move am, is or are before the subject."
+    }
+  ],
+  [
+    "Make a negative sentence.",
+    "The artists are not going to make a clay animal.",
+    {
+      "mode": "negative",
+      "image": "artist",
+      "subject": "The artists",
+      "source": "The artists are going to make a clay animal.",
+      "alt": "An illustration of the activity in the plan: artist.",
+      "extra": [
+        "does",
+        "doing"
+      ],
+      "tip": "Put not after am, is or are."
+    }
+  ]
 ];

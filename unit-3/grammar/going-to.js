@@ -167,7 +167,7 @@ const buildSets = {
   change: window.GOING_TO_PICTURES
 };
 const buildTitles = {jumbled:'Jumbled Sentences', challenge:'Jumbled Challenge', change:'Picture Transformations'};
-const capitalNames = new Set(['I','Tom','Jane','Ella','Sam','Ben','Lucy','Mia','Lily','Jack','Monday','Friday','Saturday','Sunday']);
+const capitalNames = new Set(['I','Tom','Jane','Ella','Sam','Ben','Lucy','Mia','Lily','Jack','Nora','Hugo','Sofia','Grace','Oliver','Alice','Harry','Oscar','Monday','Friday','Saturday','Sunday']);
 function makeBuildState(items) {
   return {index:0, tasks:items.map(([, sentence, detail]) => {
     const tokens = detail ? sentence.replace(/[?.!]$/,'').split(' ').map(word => capitalNames.has(word) ? word : word.toLowerCase()) : sentence.split(' ');
@@ -184,9 +184,17 @@ function normalizeBuilt(value) {
 }
 function buildVariants(item) {
   const [,sentence,detail] = item, variants = [sentence, ...(detail?.alternatives || [])];
+  // These parallel actions have the same meaning in either order. Do not swap arbitrary clauses.
+  for (const [a,b,join] of [['sing','dance','and'],['sing','dance','or']]) {
+    for (const variant of [...variants]) {
+      if (variant.includes(`${a} ${join} ${b}`)) variants.push(variant.replace(`${a} ${join} ${b}`,`${b} ${join} ${a}`));
+    }
+  }
   if (detail?.time) {
-    const plain = sentence.replace(/[?.!]$/,'');
-    if (plain.endsWith(' '+detail.time)) variants.push(detail.time+', '+plain.slice(0,-detail.time.length-1));
+    for (const variant of [...variants]) {
+      const plain = variant.replace(/[?.!]$/,'');
+      if (plain.endsWith(' '+detail.time)) variants.push(detail.time+', '+plain.slice(0,-detail.time.length-1));
+    }
   }
   if (sentence.includes(' because ')) {
     const [main,reason] = sentence.replace(/[?.!]$/,'').split(' because ');
@@ -209,12 +217,16 @@ function buildFeedback(task,item) {
     : detail?.mode === 'question' && !/^(am|is|are)\b/.test(answer) ? 'Turn it into a question: move am, is or are before the person.'
     : detail?.tip || 'Check the subject, am / is / are, and the words going to. Then try again!';
   copy.append(title,text);
-  if (good) { const example = document.createElement('p'); example.className = 'build-correct-sentence'; example.textContent = sentence; copy.append(example); }
+  if (good) { const example = document.createElement('p'); example.className = 'build-correct-sentence'; const built = task.chosen.map(id => task.words[id].text).join(' ').replace(/[?.!]$/,''); example.textContent = built[0].toUpperCase()+built.slice(1)+(sentence.endsWith('?')?'?':'.'); copy.append(example); }
   box.classList.add(good ? 'build-success' : 'build-try'); box.append(icon,copy);
 }
 function renderBuild() {
   const state = buildStates[buildSet], task = state.tasks[state.index], item = buildSets[buildSet][state.index];
   const detail = item[2];
+  const question = item[1].endsWith('?'), negative = /\bnot\b/.test(item[1]);
+  el('build-mode').textContent = question ? '❓ Question · ?' : negative ? '❌ Negative · .' : '✅ Positive · .';
+  const prefix = question ? item[1].match(/^(What time|What|Where|When|Why|Who|Am|Is|Are)\b/)?.[0] : item[1].split(/\s+(?:am|is|are)\b/)[0];
+  el('build-play').classList.toggle('has-picture',!!detail?.image);
   el('build-title').textContent = buildTitles[buildSet];
   el('build-play').hidden = false; el('build-results').hidden = true;
   el('build-progress').textContent = `Sentence ${state.index + 1} of ${state.tasks.length}`;
@@ -238,6 +250,7 @@ function renderBuild() {
     target.replaceChildren();
     ids.forEach(id => {
       const button = document.createElement('button'); button.type = 'button'; button.className = 'word'; button.textContent = task.words[id].text;
+      if (!selected && task.words[id].text.toLowerCase() === (prefix || '').split(' ')[0].toLowerCase()) button.textContent = task.words[id].text[0].toUpperCase()+task.words[id].text.slice(1);
       button.addEventListener('click', () => {
         if (selected) { task.chosen = task.chosen.filter(value => value !== id); task.bank.push(id); }
         else { task.bank = task.bank.filter(value => value !== id); task.chosen.push(id); }
