@@ -49,7 +49,7 @@
     const dates = {
       1: { vocabulary: ['2026-10-25', 'Oct 25, 2026'], grammar: ['2026-10-25', 'Oct 25, 2026'] },
       2: { vocabulary: ['2026-11-03', 'Nov 3, 2026'], grammar: ['2026-11-05', 'Nov 5, 2026'] },
-      3: { vocabulary: ['2026-12-06', 'Dec 6, 2026'], grammar: ['2026-12-01', 'Dec 1, 2026'] }
+      3: { vocabulary: ['2026-12-13', 'Dec 13, 2026'], grammar: ['2026-12-01', 'Dec 1, 2026'] }
     };
     for (const lab of ['vocabulary', 'grammar']) {
       const label = $(lab + '-updated'), date = dates[selectedUnit][lab];
