@@ -16,6 +16,7 @@
 .future-game{background:#e9edf4;color:#52627b;cursor:default}.future-game:hover{transform:none;box-shadow:0 6px 0 #1831531b}.future-game .new-badge{background:#596784}
 .word-slot,.detective-chunk{flex-wrap:wrap;max-width:100%}.detective-word{gap:10px}.word-slots{gap:10px}
 button[hidden]{display:none!important}
+#hintImageWrap.show .hint-image{width:min(100%,230px,33vh)}
 </style>
 <link rel="stylesheet" href="../../shared/navigation.css">
 <script src="../../shared/navigation.js" defer></script>
@@ -138,7 +139,11 @@ function placeLetter(id){const obj=letterOrder.find(function(x){return x.id===id
 function returnLetter(slot){scrambleLetters[slot]=null;renderScramble();}
 function togglePictureHint(){hintOpen=!hintOpen;renderScramble();}
 function shuffleCurrentWord(){delete tries[scrambleIndex];loadScramble();}
-function checkUnscramble(){const item=vocab[scrambleOrder[scrambleIndex]],built=scrambleLetters.filter(Boolean).map(function(x){return x.letter;}).join("").toLowerCase(),expected=item.word.replace(/[\s-]/g,"").toLowerCase(),msg=document.getElementById("scrambleMessage");if(scrambleLetters.some(function(x){return !x;})){msg.textContent="😊 Keep going! Use all the letters.";msg.className="message bad";}else if(built===expected){msg.textContent="🎉 Great job! That's correct!";msg.className="message good";}else{msg.textContent="❌ Not quite. Try again!";msg.className="message bad";}}
+function checkUnscramble(){const item=vocab[scrambleOrder[scrambleIndex]],built=scrambleLetters.filter(Boolean).map(function(x){return x.letter;}).join("").toLowerCase(),expected=item.word.replace(/[\s-]/g,"").toLowerCase(),msg=document.getElementById("scrambleMessage");if(scrambleLetters.some(function(x){return !x;})){msg.textContent="😊 Keep going! Use all the letters.";msg.className="message bad";}else if(built===expected){
+  document.getElementById("hintImageWrap").classList.add("show");
+  msg.textContent="🎉 Great job! That's correct!";msg.className="message good";
+  document.getElementById("scrambleNext").parentElement.scrollIntoView({block:"nearest"});
+}else{msg.textContent="❌ Not quite. Try again!";msg.className="message bad";}}
 function moveScramble(dir){const next=scrambleIndex+dir;if(next<0||next>=scrambleOrder.length)return;saveAttempt();scrambleIndex=next;loadScramble();window.scrollTo(0,0);}
 let guessOrder=gameOrder(guessWords,starts[2],word=>word);let guessIndex=0,guessLevel=1;
 function renderGuess(){const word=guessOrder[guessIndex],item=byWord[word];document.getElementById("guessCount").textContent="Word "+(guessIndex+1)+" / "+guessOrder.length;document.getElementById("guessClues").innerHTML=clueData[word].slice(0,guessLevel).map(function(clue,i){return '<div class="clue-line"><strong>Clue '+(i+1)+':</strong> '+clue+'</div>';}).join("");document.getElementById("clue2Btn").disabled=guessLevel>=2;document.getElementById("clue3Btn").disabled=guessLevel>=3;document.getElementById("pictureHintBtn").classList.remove("show");document.getElementById("pictureHintBtn").setAttribute("aria-expanded","false");document.getElementById("pictureHintBtn").textContent="🖼️ Picture Hint";document.getElementById("guessPicture").classList.remove("show");document.getElementById("guessHintImage").src=item.image;document.getElementById("guessHintImage").alt=item.alt;document.getElementById("guessInput").value="";const fb=document.getElementById("guessFeedback");fb.textContent="";fb.className="guess-feedback";document.getElementById("guessResult").classList.remove("show");document.getElementById("guessPrev").disabled=guessIndex===0;document.getElementById("guessReplay").hidden=!(document.getElementById("guessNext").hidden=guessIndex===9);document.getElementById("guessNext").disabled=guessIndex===guessOrder.length-1;}
