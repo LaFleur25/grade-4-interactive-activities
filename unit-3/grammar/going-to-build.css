@@ -17,7 +17,7 @@
 .build-check{background:linear-gradient(120deg,#9ee0cd,#badcf8)!important;box-shadow:0 4px 0 #86b8b0}
 .build-results{padding:28px;text-align:center;border-radius:24px;background:linear-gradient(130deg,#fff4ce,#ece2ff);margin-top:24px}
 .build-result-icon{font-size:64px}.build-results h3{font-size:28px}.build-results .controls{justify-content:center}
-#build-bank .word,#build-answer .word{transition:background-color .15s,transform .15s}#build-bank .word:hover,#build-answer .word:hover{transform:translateY(-2px)}
+#build-bank .word,#build-answer .word{color:var(--ink,#203c59);-webkit-text-fill-color:currentColor;transition:background-color .15s,transform .15s}#build-bank .word:hover,#build-answer .word:hover{transform:translateY(-2px)}
 [hidden].build-picture-card,[hidden].build-results,#build-play[hidden],#build-tip[hidden]{display:none}
 @keyframes build-pop{0%{transform:scale(.97)}65%{transform:scale(1.01)}100%{transform:scale(1)}}
 @media(max-width:650px){.build-picture-card{grid-template-columns:1fr;gap:15px;padding:14px}.build-picture-frame{width:min(100%,250px);margin:auto}.build-picture-task{font-size:19px}.build-feedback.build-success,.build-feedback.build-try{padding:16px;gap:10px}.build-feedback strong{font-size:20px}.build-feedback-icon{font-size:32px}.build-original,.build-correct-sentence{font-size:18px}.build-results{padding:20px}}
