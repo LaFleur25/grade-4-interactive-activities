@@ -34,7 +34,7 @@
       button.setAttribute('aria-pressed', String(selected));
     });
     $('vocabulary-link').href = 'unit-' + selectedUnit + '/vocabulary/index.html';
-    const grammar = $('grammar-link'), available = selectedUnit !== 4;
+    const grammar = $('grammar-link'), available = selectedUnit <= 4;
     grammar.classList.toggle('is-unavailable', !available);
     if (available) {
       grammar.href = 'unit-' + selectedUnit + '/grammar/index.html';
@@ -45,12 +45,12 @@
     grammar.querySelector('.open-button').innerHTML = available ? 'Open Grammar Lab <span aria-hidden="true">→</span>' : '🔒 Coming soon';
     grammar.querySelector('p').textContent = available ? 'Build sentences with confidence.' : 'New grammar activities are on their way.';
     $('vocabulary-new').hidden = selectedUnit !== 4;
-    $('grammar-new').hidden = true;
+    $('grammar-new').hidden = selectedUnit !== 4;
     const dates = {
       1: { vocabulary: ['2026-10-25', 'Oct 25, 2026'], grammar: ['2026-10-25', 'Oct 25, 2026'] },
       2: { vocabulary: ['2026-11-03', 'Nov 3, 2026'], grammar: ['2026-11-05', 'Nov 5, 2026'] },
       3: { vocabulary: ['2026-12-13', 'Dec 13, 2026'], grammar: ['2026-12-01', 'Dec 1, 2026'] },
-      4: { vocabulary: ['2026-12-19', 'Dec 19, 2026'] }
+      4: { vocabulary: ['2026-12-19', 'Dec 19, 2026'], grammar: ['2026-12-20', 'Dec 20, 2026'] }
     };
     for (const lab of ['vocabulary', 'grammar']) {
       const label = $(lab + '-updated'), date = dates[selectedUnit][lab];

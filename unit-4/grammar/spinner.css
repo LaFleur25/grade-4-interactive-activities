@@ -1,0 +1,33 @@
+.activityPanel .menu>a[href="#games"]{background:#eadcff}
+.activityPanel .menu>a[href="#games"]:hover{background:#dac3ff}
+#games .setgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wheelLayout{display:flex;gap:5%;align-items:center;justify-content:center;margin:28px auto 10px}
+.wheelLayout>div{flex:1;max-width:480px}
+#spinNow{position:relative;width:min(50%,60vh,560px);aspect-ratio:1;container-type:inline-size;border-radius:50%;box-shadow:0 8px 0 #19375225}
+#disc{position:absolute;inset:0;border:8px solid var(--ink);border-radius:50%}
+#disc b{position:absolute;font-size:5cqw}
+#spinNow:before{content:"";position:absolute;z-index:1;left:50%;top:-4%;transform:translateX(-50%);border:4cqw solid transparent;border-top:9cqw solid var(--ink)}
+#spinNow strong{position:absolute;inset:34%;border-radius:50%;background:var(--ink);color:white;display:grid;place-items:center;font-size:8cqw;box-shadow:0 0 0 1cqw white}
+.wheelActions{display:flex;flex-wrap:wrap;gap:12px}
+.wheelActions button,#wheelSize{padding:.42em .75em;background:#e2effb;border-radius:16px;border-bottom:4px solid #adcce6}
+.wheelActions button:enabled:hover,#wheelSize:hover{filter:brightness(.94)}
+#spinAgain,#wheelKeep,#wheelOptions .hit{background:#006657;color:white;border-color:#004339}
+#wheelRemove,#wheelOptions .miss{background:#ffe5df;color:#912d13;border-color:#f3b9aa}
+#wheelModal{width:min(900px,95vw);max-height:92dvh;border:none;border-radius:24px;padding:clamp(16px,3vw,38px);color:var(--ink);font:inherit;overscroll-behavior:contain}
+#wheelModal::backdrop{background:#102945bd}
+#wheelClose{width:44px;height:44px;border-radius:50%;background:#edf2f7}
+#wheelTitle{color:var(--blue);font-size:.85em}
+#wheelClue{background:#fff3cb;padding:.65em;border-radius:14px;margin:.65em 0}
+#wheelSentence{font-size:1.15em}
+#wheelOptions{margin-top:.8em}
+#wheelOptions button{flex:auto}
+#wheelOptions .miss{text-decoration:line-through}
+#wheelFeedback{min-height:1.5em;font-weight:bold;margin:.5em 0}
+@media(max-width:760px){
+ #games .setgrid{grid-template-columns:1fr}
+ .wheelLayout{flex-direction:column;text-align:center}
+ #spinNow{width:min(100%,45vh)}
+ .wheelActions{justify-content:center}
+ .wheelLayout p{margin:.4em 0}
+ #wheelCount{margin:.7em 0 0}
+}
