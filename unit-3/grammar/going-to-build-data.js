@@ -22,15 +22,24 @@ window.GOING_TO_JUMBLED = [
   ["Make a question.","When are you going to visit your grandma?",{"tip":"Start with When are."}]
 ];
 
+// Keep the word bank and answer in sync with the plan on the picture.
 window.GOING_TO_PICTURES = [
-  ["Make a negative sentence.","She is not going to sing a new song.",{"mode":"negative","image":"singer","subject":"She","source":"She is going to sing a new song.","alt":"A singer holding a microphone.","extra":["are","doing"],"tip":"Put not after is."}],
-  ["Make a yes/no question.","Is he going to play music after school?",{"mode":"question","image":"musician","subject":"He","source":"He is going to play music after school.","alt":"A musician playing the guitar.","time":"after school","extra":["are","doing"],"tip":"Put is before he."}],
-  ["Make a yes/no question.","Is Lucy going to take a photo of a flower?",{"mode":"question","image":"photographer","subject":"Lucy","source":"Lucy is going to take a photo of a flower.","alt":"A photographer with a camera near flowers.","extra":["are","doing"],"tip":"Put is before Lucy."}],
-  ["Make a negative sentence.","I am not going to design a dress today.",{"mode":"negative","image":"designer","subject":"I","source":"I am going to design a dress today.","alt":"A designer drawing a dress.","time":"today","extra":["is","doing"],"tip":"Put not after am."}],
-  ["Make a yes/no question.","Is Mia going to paint a mountain?",{"mode":"question","image":"painter","subject":"Mia","source":"Mia is going to paint a mountain.","alt":"A painter painting a mountain.","extra":["are","doing"],"tip":"Put is before Mia."}],
-  ["Make a negative sentence.","She is not going to write a short story.",{"mode":"negative","image":"author","subject":"She","source":"She is going to write a short story.","alt":"An author writing in a notebook.","extra":["are","doing"],"tip":"Put not after is."}],
-  ["Make a yes/no question.","Are you going to dance on Saturday?",{"mode":"question","image":"dancer","subject":"You","source":"You are going to dance on Saturday.","alt":"A dancer practising in a studio.","time":"on Saturday","extra":["is","doing"],"tip":"Put are before you."}],
-  ["Make a negative sentence.","He is not going to act in a play.",{"mode":"negative","image":"actor","subject":"He","source":"He is going to act in a play.","alt":"An actor on a stage.","extra":["are","doing"],"tip":"Put not after is."}],
-  ["Make a yes/no question.","Are they going to make a cartoon about a rabbit?",{"mode":"question","image":"animator","subject":"They","source":"They are going to make a cartoon about a rabbit.","alt":"An animator drawing a rabbit on a screen.","extra":["is","doing"],"tip":"Put are before they."}],
-  ["Make a negative sentence.","We are not going to make a rabbit today.",{"mode":"negative","image":"artist","subject":"We","source":"We are going to make a rabbit today.","alt":"An artist making a clay rabbit.","time":"today","extra":["is","doing"],"tip":"Put not after are."}]
-];
+  {"mode":"negative","image":"singer","subject":"She","source":"She is going to sing a new song.","alt":"A singer holding a microphone.","tip":"Put not after is."},
+  {"mode":"question","image":"musician","subject":"He","source":"He is going to play music after school.","alt":"A musician playing the guitar.","time":"after school","tip":"Put is before he."},
+  {"mode":"question","image":"photographer","subject":"Lucy","source":"Lucy is going to take a photo of a flower.","alt":"A photographer with a camera near flowers.","tip":"Put is before Lucy."},
+  {"mode":"negative","image":"designer","subject":"I","source":"I am going to design a dress today.","alt":"A designer drawing a dress.","time":"today","tip":"Put not after am."},
+  {"mode":"question","image":"painter","subject":"Mia","source":"Mia is going to paint a mountain.","alt":"A painter painting a mountain.","tip":"Put is before Mia."},
+  {"mode":"negative","image":"author","subject":"She","source":"She is going to write a short story.","alt":"An author writing in a notebook.","tip":"Put not after is."},
+  {"mode":"question","image":"dancer","subject":"You","source":"You are going to dance on Saturday.","alt":"A dancer practising in a studio.","time":"on Saturday","tip":"Put are before you."},
+  {"mode":"negative","image":"actor","subject":"He","source":"He is going to act in a play.","alt":"An actor on a stage.","tip":"Put not after is."},
+  {"mode":"question","image":"animator","subject":"They","source":"They are going to make a cartoon about a rabbit.","alt":"An animator drawing a rabbit on a screen.","tip":"Put are before they."},
+  {"mode":"negative","image":"artist","subject":"We","source":"We are going to make a rabbit today.","alt":"An artist making a clay rabbit.","time":"today","tip":"Put not after are."}
+].map(detail => {
+  const [person, be, ...plan] = detail.source.replace(/\.$/, '').split(' ');
+  const question = detail.mode === 'question';
+  const subject = /^(He|She|You|We|They|It)$/.test(person) ? person.toLowerCase() : person;
+  const answer = question
+    ? [be[0].toUpperCase()+be.slice(1), subject, ...plan].join(' ') + '?'
+    : [person, be, 'not', ...plan].join(' ') + '.';
+  return [question ? 'Make a yes/no question.' : 'Make a negative sentence.', answer, detail];
+});

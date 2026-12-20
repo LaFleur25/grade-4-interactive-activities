@@ -171,7 +171,7 @@ const capitalNames = new Set(['I','Tom','Jane','Ella','Sam','Ben','Lucy','Mia','
 function makeBuildState(items) {
   return {index:0, tasks:items.map(([, sentence, detail]) => {
     const tokens = detail ? sentence.replace(/[?.!]$/,'').split(' ').map(word => capitalNames.has(word) ? word : word.toLowerCase()) : sentence.split(' ');
-    const words = tokens.concat(detail?.extra || []).map((text, id) => ({text, id}));
+    const words = tokens.map((text, id) => ({text, id}));
     const bank = words.map(word => word.id);
     for (let i = bank.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [bank[i], bank[j]] = [bank[j], bank[i]]; }
     return {words, bank, chosen:[], checked:false, tries:0, solved:false, hint:false};
@@ -189,6 +189,10 @@ function buildVariants(item) {
     for (const variant of [...variants]) {
       if (variant.includes(`${a} ${join} ${b}`)) variants.push(variant.replace(`${a} ${join} ${b}`,`${b} ${join} ${a}`));
     }
+  }
+  if (detail?.image && detail.mode === 'negative') {
+    // A split infinitive can also express the negative plan.
+    variants.push(sentence.replace(' not going to ', ' going to not '));
   }
   if (detail?.time) {
     for (const variant of [...variants]) {
@@ -213,10 +217,16 @@ function buildFeedback(task,item) {
   const answer = normalizeBuilt(task.chosen.map(id => task.words[id].text).join(' '));
   text.textContent = good ? 'Great work with your future plan! Read your sentence out loud.'
     : !task.chosen.length ? 'Tap words from the word bank to start building.'
+    : detail?.image && task.bank.length ? 'You still have words in the word bank. Use them all!'
     : detail?.mode === 'negative' && !answer.split(' ').includes('not') ? 'Look at the cross: this plan is NOT going to happen. Add not after am, is or are.'
     : detail?.mode === 'question' && !/^(am|is|are)\b/.test(answer) ? 'Turn it into a question: move am, is or are before the person.'
     : detail?.tip || 'Check the subject, am / is / are, and the words going to. Then try again!';
   copy.append(title,text);
+  if (!good && detail?.image && task.chosen.length && !task.bank.length) {
+    const model = document.createElement('p');
+    model.textContent = 'Try this: ' + sentence;
+    copy.append(model);
+  }
   if (good) { const example = document.createElement('p'); example.className = 'build-correct-sentence'; const built = task.chosen.map(id => task.words[id].text).join(' ').replace(/[?.!]$/,''); example.textContent = built[0].toUpperCase()+built.slice(1)+(sentence.endsWith('?')?'?':'.'); copy.append(example); }
   box.classList.add(good ? 'build-success' : 'build-try'); box.append(icon,copy);
 }
@@ -242,14 +252,15 @@ function renderBuild() {
     el('build-original').textContent = detail.source;
     el('build-picture-task').textContent = detail.mode === 'negative' ? '❌ This plan is NOT going to happen. Change the sentence.' : '❓ Ask a yes/no question about this plan.';
   }
-  el('build-word-note').textContent = detail?.extra ? 'Two extra words are in the bank. Choose carefully! Tap a word in your sentence to send it back.' : 'Tap words to build your sentence. Tap a word in your sentence to send it back.';
+  el('build-word-note').textContent = detail?.image ? 'Use all the words. Tap a word to move it back.' : 'Tap words to build your sentence. Tap a word in your sentence to send it back.';
   el('build-hint').hidden = !detail?.tip;
   el('build-hint').setAttribute('aria-expanded',String(task.hint));
   el('build-tip').hidden = !task.hint || !detail?.tip; el('build-tip').textContent = detail?.tip || '';
   const draw = (target, ids, selected) => {
     target.replaceChildren();
-    ids.forEach(id => {
+    ids.forEach((id,position) => {
       const button = document.createElement('button'); button.type = 'button'; button.className = 'word'; button.textContent = task.words[id].text;
+      if (selected && detail?.image && position === 0) button.textContent = button.textContent[0].toUpperCase()+button.textContent.slice(1);
       if (!selected && task.words[id].text.toLowerCase() === (prefix || '').split(' ')[0].toLowerCase()) button.textContent = task.words[id].text[0].toUpperCase()+task.words[id].text.slice(1);
       button.addEventListener('click', () => {
         if (selected) { task.chosen = task.chosen.filter(value => value !== id); task.bank.push(id); }
