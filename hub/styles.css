@@ -35,14 +35,4 @@
 
 /* Units can open vocabulary before their grammar activities are ready. */
 .destination-card.is-unavailable{cursor:default;opacity:.78}.destination-card.is-unavailable:hover{transform:none;box-shadow:0 3px 0 #223c5709;border-color:#d9e9f9}.is-unavailable .open-button,.is-unavailable:hover .open-button{background:#e1e7ef;color:#52677f;border-color:#cdd7e4;box-shadow:none}.destination-copy h2 .badge{vertical-align:middle;margin-left:5px}
-
-#grammar-topics{width:min(530px,94vw);background:#fff;border:0;border-radius:26px;padding:clamp(22px,4vw,36px);color:var(--ink);box-shadow:0 24px 75px #203c593d}
-#grammar-topics::backdrop{background:#17233daa;backdrop-filter:blur(4px)}
-#grammar-topics p{font-weight:bold;color:var(--blue);padding-right:48px}
-#grammar-topics h2{margin:10px 0 22px;font-size:clamp(25px,4vw,32px)}
-.topic-close{position:absolute;right:16px;top:16px;width:42px;height:42px;border:none;border-radius:50%;background:#edf1f7;color:var(--ink)}
-.topic-choice{display:flex;align-items:center;gap:14px;background:#e5ddff;border-radius:18px;border-bottom:4px solid #c8b8ef;padding:20px 15px;text-decoration:none;font-size:clamp(18px,3vw,23px);line-height:1.3}
-.topic-choice span{font-size:1.35em}
-.topic-choice span:last-child{margin-left:auto}
-.topic-choice:hover,.topic-close:hover{filter:brightness(.95)}
-#grammar-topics :is(a,button):active,#grammar-link:active{translate:0 3px;scale:.985;filter:brightness(.91)}
+#grammar-link:active{translate:0 3px;scale:.985;filter:brightness(.91)}

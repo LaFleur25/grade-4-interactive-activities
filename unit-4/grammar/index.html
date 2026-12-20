@@ -3,324 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Comparative &amp; Superlative Adjectives · Unit 4 Grammar Lab</title>
-<style>
-*{box-sizing:border-box}
-:root{--ink:#193752;--blue:#244d91;--teal:#006657;--line:#ccdce6;--soft:#e4f4ed;--focus:#006657;--size:clamp(23px,2vw,30px)}
-body{margin:0;color:var(--ink);background:linear-gradient(135deg,#fff2d7,#ddf1ff 52%,#f2e4ff) fixed;font:var(--size)/1.39 Arial,Helvetica,sans-serif;min-height:100vh}
-body.super{--focus:#613b96;--soft:#f1e9ff}
-body.large{--size:clamp(30px,2.65vw,42px)}
-button,a{color:inherit;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;touch-action:manipulation}
-button{border:0;background:transparent;padding:0}
-:focus-visible{outline:4px solid #c05306;outline-offset:3px}
-[hidden]{display:none!important}
-button:disabled{cursor:default}
-.wrap{width:min(94%,1210px);margin:auto}
-nav,.row,.switch,.tools,.shortcuts,.pager{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-nav,.row,.pager{justify-content:space-between}
-html{scroll-padding-top:68px}
-nav{position:sticky;top:0;z-index:15;justify-content:flex-start;gap:9px;padding:10px 0;font-size:16px;background:#fffffff5;box-shadow:0 0 0 5vw #fffffff5;clip-path:inset(0 -5vw);margin-bottom:14px}
-nav .label{margin-left:auto}
-nav a{display:inline-flex;align-items:center;justify-content:center}
-nav #home{background:#e7efff}
-@media(max-width:760px){nav .label{display:none}nav{font-size:clamp(13px,3.6vw,16px);gap:6px}nav a[href]{padding:9px 8px}}
-@media(prefers-reduced-motion:no-preference){
- :is(button:not(.tile),a[href]){transition:translate .1s,scale .1s,filter .1s}
- :is(button:enabled:not(.tile),a[href]):active{translate:0 3px;scale:.975;transition-duration:0s}
+<title>Grade 4 • Unit 4 Grammar Lab</title>
+<link rel="icon" href="../../skaya-logo-white-bg-purple-favicon.png">
+<link rel="stylesheet" href="../../shared/navigation.css">
+<link rel="stylesheet" href="../../unit-3/grammar/grammar.css">
+<style>.topic:active{transform:translateY(3px);box-shadow:0 2px 0 #203c591c}</style>
+<script src="../../shared/navigation.js" defer></script>
+<script>
+if (/^#(menu|comparative|superlative|sets|set-[123]|build|build-[a-z-]+|games|spin-comparative|spin-superlative)$/.test(location.hash)) {
+  location.replace('comparative-superlative.html' + location.hash);
 }
-:is(button:enabled,a[href]):active{filter:brightness(.88);box-shadow:inset 0 3px 6px #17294030}
-nav a,nav button,.tool,.pager button,.reveal{background:white;padding:10px 17px;border-radius:14px;min-height:46px;border:1px solid #c3d2df}
-nav a:hover,nav button:hover,.tool:hover,.pager button:hover,.reveal:hover{background:#eef5ff}
-.label{font-size:17px;font-weight:800;letter-spacing:1.4px;color:var(--blue);text-transform:uppercase}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{line-height:1.15;letter-spacing:-.025em}
-h1{font-size:clamp(34px,4.1vw,62px);margin:12px 0 18px}
-h2{font-size:1.29em}
-@media(min-width:1050px){.toolbar{position:sticky;z-index:4;top:68px}}
-h3{font-size:1.06em}
-main{padding-bottom:55px}
-.sheet,.hero{background:#fff;border-radius:26px;box-shadow:0 6px 22px #1937520d;overflow:hidden}
-.hero{display:grid;grid-template-columns:1.4fr 1fr;background:#fffcf4;align-items:center}
-.hero article{padding:clamp(24px,4vw,58px)}
-.hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;min-height:260px}
-.hero p{font-size:clamp(21px,2vw,28px)}
-.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
-.menu>*{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:22px;padding:23px;gap:12px;box-shadow:0 5px 0 #18315318;background:#f3f6fa;font-size:clamp(21px,2vw,28px);color:#496077}
-.menu a{background:#ffe49b;color:var(--ink)}
-.menu a:hover{background:#ffda72;transform:translateY(-2px)}
-.menu small{font-size:18px;font-weight:500}
-.symbol{font-size:34px}
-.menu b{font-size:16px;margin-top:auto;padding-top:6px}
-.toolbar{background:#fff;border-radius:22px;padding:12px 16px;margin:0 0 18px;box-shadow:0 4px 14px #1831530c}
-.switch{background:#eaf0f6;border-radius:16px;padding:5px;gap:4px}
-.switch a{border-radius:12px;padding:11px 19px;font-size:clamp(20px,1.75vw,26px)}
-.switch a[aria-current]{background:var(--focus);color:white}
-.tools,.shortcuts,.pager,.reveal{font-size:19px}
-.shortcuts{gap:18px}
-.shortcuts button{padding:8px 1px;color:var(--blue)}
-.shortcuts button:hover{text-decoration:underline}
-.tool[aria-pressed=true]{background:var(--ink);color:white}
-.sheet{padding:clamp(20px,3vw,42px);margin-bottom:20px;scroll-margin-top:14px}
-.lead{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;align-items:center}
-.lead h2{margin-bottom:12px}
-.lead p{margin:10px 0}
-.formula{background:var(--soft);color:var(--focus);border-radius:15px;padding:13px 19px;font-weight:bold;margin:20px 0 12px}
-mark{background:linear-gradient(transparent 63%,#ffe08b 63%);color:var(--focus);font-weight:bold}
-.rules{margin-top:18px;counter-reset:rule}
-.rule{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:4%;align-items:center;padding:19px 0;border-top:2px solid #e0eaf0}
-.rule h3{display:flex;align-items:center;gap:12px;margin-bottom:6px}
-.rule h3:before{counter-increment:rule;content:counter(rule);font-size:.72em;background:var(--soft);color:var(--focus);padding:.2em .46em;border-radius:9px}
-.rule p{font-size:.91em}
-.rule strong,.solution,.result{color:var(--focus)}
-.pattern{font-weight:bold;margin-bottom:4px}
-.practice>p,.visual>p,.rules-intro{margin-top:12px}
-.questions{margin:14px 0 0;padding-left:1.55em}
-.questions li{padding:12px 0}
-.questions li::marker{color:var(--focus);font-weight:bold}
-.choice{border:2px solid var(--line);border-radius:12px;font:inherit;font-weight:bold;padding:5px 13px;background:#f5f8fc;margin:4px 6px 4px 0}
-.choice[aria-pressed=true]{background:#fff1cf;border-color:#a75d00}
-.choice.right{color:#075a3d;background:#dcf8e5;border-color:#187350}
-.result{display:block;font-weight:bold;font-size:.91em;margin-top:4px}
-.result:empty{display:none}
-.gaps li{padding:.52em 0;line-height:1.95}
-.blank{display:inline-block;width:min(11em,100%);min-height:1.55em;vertical-align:middle;line-height:1.42;text-align:center;border-bottom:3px solid #536c80;font-weight:bold;color:var(--focus)}
-.blank span{overflow-wrap:anywhere}
-.hint{color:#465e76;font-weight:bold}
-.reveal{margin-top:14px;background:var(--soft);border-color:transparent;color:var(--focus)}
-figure{margin:0;border-radius:19px;background:#fff7df;border:2px solid #f3e1b1;padding:14px}
-figure svg{display:block;width:100%;height:auto;max-height:none}
-figcaption{display:flex;text-align:center;font-size:.89em;font-weight:bold}
-figcaption span{flex:1}
-figcaption b{display:block;color:#804010}
-.visual figure{margin:18px auto;max-width:850px}
-.pager{margin:20px 0 0;justify-content:center}
-.pager button[aria-pressed=true]{color:#fff;background:var(--focus)}
-.solution{margin-top:12px;padding:14px 18px;background:var(--soft);border-radius:14px;font-weight:bold}
-.back{font-size:20px;background:white;padding:12px 20px;border-radius:16px}
-@media(max-width:1000px){.menu{grid-template-columns:1fr 1fr}.lead,.large .rule{grid-template-columns:1fr}.lead figure{width:min(100%,560px);margin:auto}.shortcuts{order:3;width:100%;justify-content:center}.large .pattern{margin-top:12px}}
-@media(max-width:740px){.hero,.rule{grid-template-columns:1fr}.hero img{max-height:260px;min-height:0}.hero article{padding:24px}.menu{gap:12px}.menu>*{padding:16px;font-size:19px}.menu small{font-size:16px}.toolbar{padding:10px}.switch{width:100%}.switch a{flex:1;min-width:0;text-align:center;padding:11px 3px;font-size:clamp(16px,4.6vw,20px)}.pattern{margin-top:12px}.shortcuts{gap:12px;justify-content:flex-start;font-size:17px}.pager{gap:7px}.pager button{padding:9px}.sheet{padding:18px}.label,nav{font-size:15px}.questions{padding-left:1.1em}.blank{width:min(11em,100%)}figcaption{font-size:18px}figure{padding:6px}.large .sheet{font-size:28px}.wrap{width:96%}.tools{margin:auto}.rule{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:380px){.menu{grid-template-columns:1fr}.switch a{font-size:15px}.switch{gap:0;padding:2px}.sheet{padding:14px}}
-@media(min-width:1050px){.sheet,#learn{scroll-margin-top:155px}}
-@media(max-width:1049px){#learn{scroll-margin-top:10px}}
-@media(max-width:570px){.menu button,.menu a{overflow-wrap:anywhere}.large h2{font-size:1.1em}.rule h3{font-size:1em}.pattern{font-size:.94em}.formula{padding:12px}.lead{grid-template-columns:minmax(0,1fr)}}
-</style>
-<link rel="stylesheet" href="multiple-choice.css">
-<link rel="stylesheet" href="build.css">
-<link rel="stylesheet" href="spinner.css">
+</script>
 </head>
-<body>
+<body data-navigation="grammar-index" data-unit="4">
+<header>
+  <span class="badge">COMPASS • UNIT 4</span>
+  <h1>Grammar Lab 🚀</h1>
+  <p>Choose a grammar topic and start learning!</p>
+</header>
 <main class="wrap">
-<nav aria-label="Activity navigation"><a href="../../index.html#units/unit-4">🏠 Activity Labs</a><a id="home" href="#menu" hidden>⬅️ Activities</a><span class="label">Unit 4 · Grammar Lab</span></nav>
-<section id="menu">
-<div class="hero"><article><span class="label">Week 1 · Adjectives</span><h1>Comparatives &amp; Superlatives</h1><p>Which car is bigger? Which car is smaller?</p></article><img src="shop.webp" alt="A bear in a toy shop with two cars of different sizes."></div>
-<div class="sheet activityPanel">
-<h2>🌟 What would you like to do?</h2>
-<div class="menu">
-<a href="#comparative"><span class="symbol">📘</span>Learn<small>Read the rules and practise with pictures.</small></a>
-<a href="#sets"><span class="symbol">🎯</span>Multiple Choice<small>Choose the best answer.</small><b>3 sets · 20 questions each</b></a>
-<a href="#build"><span class="symbol">🧩</span>Build the Sentence<small>Put the words in the correct order.</small><b>3 sets · 15 sentences each</b></a>
-<a href="#games"><span class="symbol">🎡</span>Games<small>Spin the wheel and solve the clues.</small><b>2 wheels · 20 questions each</b></a>
-</div></div></section>
-<section id="learn" hidden>
-<div class="toolbar row">
-<div class="switch" aria-label="Choose a lesson"><a href="#comparative">Comparative</a><a href="#superlative">Superlative</a></div>
-<div class="shortcuts"><button data-jump="notes">📘 Notes</button><button data-jump="practice">✏️ Practice</button><button data-jump="pictures">🖼️ Pictures</button></div>
-<div class="tools"><button class="tool" id="size" aria-pressed="false">A+ Large text</button><button class="tool" id="full">⛶ Full screen</button></div>
-</div>
-<div id="lesson"></div>
-<button class="back" data-jump="learn">↑ Back to top</button>
-</section>
-<section class="sheet" hidden id="sets">
-<h2>🎯 Multiple Choice</h2>
-<p>Choose one set. Read the feedback after each answer.</p>
-<div class="setgrid" id="cardsMC"></div>
-</section>
-<section hidden id="quiz">
-<div class="row mcTools"><button class="tool" id="mcSize" aria-pressed="false">A+ Large text</button><button class="tool" id="mcFull">⛶ Full screen</button></div>
-<div class="sheet" id="mcBody" tabindex="-1"></div>
-</section>
-<section class="sheet" id="buildSets" hidden>
-<h2>🧩 Build the Sentence</h2>
-<p>Choose a set. Put the words in order to make 15 sentences.</p>
-<div class="setgrid" id="buildCards"></div>
-</section>
-<section id="build" hidden>
-<div class="row mcTools"><button id="bSize" class="tool" aria-pressed="false">A+ Large text</button><button id="bFull" class="tool">⛶ Full screen</button></div>
-<div class="sheet">
-<div class="row"><h2 tabindex="-1" id="bTitle">🧩 Build the Sentence</h2><b id="stars"></b></div>
-<div id="play">
-<div class="row bInfo"><strong id="count"></strong><span>Use all the words.</span></div>
-<div class="mcBar"><span id="progress"></span></div>
-<h3>🗂️ Word bank</h3>
-<div class="tiles" id="bank" role="group" aria-label="Word bank"></div>
-<h3>✏️ Your sentence</h3>
-<div class="tiles" id="answer" role="group" aria-label="Your sentence"></div>
-<div id="edit"><span id="help">Tap a word to edit it. Hold and drag to move it.</span>
-<div id="moves" hidden><button id="left" aria-label="Move left">← Left</button><button id="right" aria-label="Move right">Right →</button><button id="remove">↩ Return word</button></div></div>
-<div id="comment" role="status"></div>
-<div class="mcActions"><button id="prev">← Previous</button><button class="go" id="check">✨ Check</button><button id="clear">↺ Clear</button><button id="next">Next →</button></div>
-</div>
-<div id="end" hidden><p id="score"></p><div class="mcActions"><a href="#build">← All sets</a><button id="review">🔎 Review unfinished</button><button class="go" id="restart">🔀 Play again</button></div></div>
-</div></section>
-<section id="games" class="sheet" hidden>
-<h2>🎡 Spinner</h2>Choose a wheel. Read the clue and complete the sentence.
-<div class="setgrid">
-<a class="setcard" href="#spin-comparative">⚖️ Comparative<small>Compare two things.</small><b id="pool0"></b></a>
-<a class="setcard" href="#spin-superlative">🏆 Superlative<small>Compare a group.</small><b id="pool1"></b></a>
-</div></section>
-<section id="wheelPlay" class="sheet" hidden>
-<div class="row"><h2 id="wheelName"></h2><button class="tool" id="wheelSize">A+</button></div>
-<div class="wheelLayout">
-<button id="spinNow" aria-label="Spin the wheel"><span id="disc"></span><strong>SPIN</strong></button>
-<div><h3 id="wheelCount" aria-live="polite"></h3>
-<p id="wheelHint"></p>
-<div class="wheelActions"><button id="spinAgain">🎡 Spin</button><button id="wheelLast">Last question</button><button id="wheelReset">↻ Reset wheel</button></div>
-</div></div></section>
-<dialog id="wheelModal" aria-labelledby="wheelTitle">
-<div class="row"><b id="wheelTitle"></b><button id="wheelClose" aria-label="Close and keep question">✕</button></div>
-<p id="wheelClue"></p><strong id="wheelSentence"></strong>
-<div id="wheelOptions" class="wheelActions"></div>
-<div id="wheelFeedback" role="status"></div>
-<div class="wheelActions wheelDecisions">
-<button id="wheelKeep"><span aria-hidden="true">🪃</span> Keep</button>
-<button id="wheelRemove"><span aria-hidden="true">👋</span> Remove</button>
-</div>
-</dialog>
+  <section class="panel">
+    <h2>🌟 Unit 4 Topics</h2>
+    <p>Choose the topic you would like to learn.</p>
+    <div class="topic-grid">
+      <a class="topic" href="comparative-superlative.html">
+        <span class="topic-icon" aria-hidden="true">⚖️</span>
+        <h3>Comparative and Superlative</h3>
+        <p>Compare two things or find the biggest, fastest or best in a group.</p>
+        <span class="tag">Learn &amp; Practise</span>
+      </a>
+    </div>
+  </section>
 </main>
-<script>
-const $=id=>document.getElementById(id);
-const colours=['#ed7461','#5bb9cc','#ffcb43'];
-const names=['Red','Blue','Yellow'];
-const scenes=[
- {title:'At the toy shop',noun:'car',values:[12,8,20],unit:'£',cues:[['blue car / cheap / red car','The blue car is cheaper than the red car.'],['yellow car / expensive / blue car','The yellow car is more expensive than the blue car.']],top:[['car / cheap','The blue car is the cheapest.'],['car / expensive','The yellow car is the most expensive.']]},
- {title:'Building blocks',noun:'tower',values:[30,50,20],unit:'cm',cues:[['blue tower / tall / red tower','The blue tower is taller than the red tower.'],['yellow tower / short / red tower','The yellow tower is shorter than the red tower.']],top:[['tower / tall','The blue tower is the tallest.'],['tower / short','The yellow tower is the shortest.']]},
- {title:'In the pencil case',noun:'pencil',values:[16,8,12],unit:'cm',cues:[['red pencil / long / yellow pencil','The red pencil is longer than the yellow pencil.'],['blue pencil / short / yellow pencil','The blue pencil is shorter than the yellow pencil.']],top:[['pencil / long','The red pencil is the longest.'],['pencil / short','The blue pencil is the shortest.']]},
- {title:'Ready for school',noun:'bag',values:[4,2,6],unit:'kg',cues:[['yellow bag / heavy / red bag','The yellow bag is heavier than the red bag.'],['blue bag / light / red bag','The blue bag is lighter than the red bag.']],top:[['bag / heavy','The yellow bag is the heaviest.'],['bag / light','The blue bag is the lightest.']]}
-];
-function drawing(type,i,v){
- const paint=colours[i],ink='#233e56';
- const box=(x,y,w,h,r,fill)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>';
- let art='';
- if(type==='car'){
-  art='<path d="M-102 -34 Q-103 -65 -57 -66 L-35 -99 Q-29 -110 -10 -110 H33 Q53 -110 67 -68 Q95 -66 97 -43 V-18 H-102Z" fill="'+paint+'"/><path d="M-44 -66 L-25 -96 H0 V-66Z M12 -96 H32 Q43 -96 51 -66 H12Z" fill="#e8f8ff"/><path d="M-13 -54 H-2 M6 -64 V-26" fill="none"/>'+box(-108,-32,26,14,6,'white')+box(79,-32,26,14,6,'white')+'<circle cx="-91" cy="-46" r="8" fill="#fff6a0"/>';
-  for(const x of [-59,56]) art+='<circle cx="'+x+'" cy="-23" r="23" fill="'+ink+'"/><circle cx="'+x+'" cy="-23" r="12" fill="#e3eaf3"/>';
- }else if(type==='tower'){
-  for(let n=0;n<v/10;n++) art+=box(-48,-(n+1)*34,96,34,6,paint)+box(-39,-(n+1)*34+7,78,6,3,'#ffffff77').replace('<rect','<rect stroke="none"');
-  art+=box(-33,-v*3.4-9,22,9,3,paint)+box(11,-v*3.4-9,22,9,3,paint);
- }else if(type==='pencil'){
-  const y=34-v*13;
-  art=box(-19,y,38,-y,7,paint)+box(-19,-19,38,19,6,'#ff9d95')+box(-20,-32,40,14,2,'#d0e4ee')+'<path d="M-19 '+y+'l19 -34 19 34Z" fill="#f3d2a0"/><path d="M-6 '+(y-23)+'l6 -11 6 11Z" fill="'+ink+'"/><path d="M-8 '+(y+6)+'V-39" stroke="#ffffff88" stroke-width="6"/>';
- }else{
-  art=box(-25,-160,50,35,15,'white')+box(-79,-77,158,68,12,paint)+box(-64,-141,128,141,34,paint)+box(-49,-71,98,62,16,'#ffffff70')+'<path d="M-43 -51 H43 M25 -51 v12 M-48 -89 Q-48 -124 -14 -124 H14 Q48 -124 48 -89" fill="none"/><circle cy="-96" r="15" fill="#fff5cc"/><path d="M-6 -96 l5 5 8 -10" fill="none"/>';
- }
- return '<g transform="translate('+(i*260+130)+' 225)" stroke="'+ink+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"><ellipse cy="2" rx="101" ry="9" fill="#c39b4b33" stroke="none"/>'+art+'</g>';
-}
-function figure(scene,count){
- const values=scene.values.slice(0,count);
- return '<figure><svg viewBox="0 0 '+count*260+' 250" aria-hidden="true">'+values.map((v,i)=>drawing(scene.noun,i,v)).join('')+'</svg><figcaption>'+values.map((v,i)=>'<span>'+names[i]+' '+scene.noun+'<b>'+(scene.unit==='£'?'£'+v:v+' '+scene.unit)+'</b></span>').join('')+'</figcaption></figure>';
-}
-const notes=[
- ['Short adjectives','Add <b>-er</b>.','Add <b>-est</b>.','cheap','cheaper','cheapest','A pen is _ than a bike.','This is the _ pen in the shop.'],
- ['Short adjectives ending in -e','Just add <b>-r</b>.','Just add <b>-st</b>.','large','larger','largest','A bus is _ than a car.','This is the _ bag in the shop.'],
- ['One short vowel + one consonant','In words like <b>big</b> and <b>hot</b>, double the last letter and add <b>-er</b>.','In words like <b>big</b> and <b>hot</b>, double the last letter and add <b>-est</b>.','big','bigger','biggest','A lion is _ than a cat.','This is the _ toy in the box.'],
- ['Consonant + y','Change <b>y</b> to <b>i</b>. Add <b>-er</b>.','Change <b>y</b> to <b>i</b>. Add <b>-est</b>.','heavy','heavier','heaviest','My bag is _ than yours.','My bag is the _ in the class.'],
- ['Long adjectives','Put <b>more</b> before the adjective.','Put <b>the most</b> before the adjective.','expensive','more expensive','most expensive','A bike is _ than a kite.','This is the _ bike in the shop.'],
- ['Irregular adjectives','Learn these two forms.','Learn these two forms.','good','better','best','This game is _ than that one.','This is the _ game in the shop.']
-];
-const practice=[
- [['My bike is _ than yours.','fast','faster'],['This bag is _ than mine.','heavier','heaviest'],['This watch is _ than that one.','most expensive','more expensive']],
- [['Sam is the _ boy in his class.','tallest','taller'],['This is the _ puzzle in the box.','easier','easiest'],['This is the _ watch here.','most expensive','more expensive']]
-];
-const correct=[[1,0,1],[0,1,0]];
-const gaps=[
- [['My ruler is _ than yours.','long','longer'],['This road is _ than that road.','wide','wider'],['Today is _ than yesterday.','hot','hotter'],['My sister is _ than me.','funny','funnier'],['This book is _ than that one.','interesting','more interesting'],['My score is _ than yours.','good','better'],['The weather today is _ than it was yesterday.','bad','worse']],
- [['This is _ pencil in my bag.','short','the shortest'],['This is _ room in our house.','large','the largest'],['This is _ box in the shop.','big','the biggest'],['This is _ game of all.','easy','the easiest'],['This is _ toy in the shop.','expensive','the most expensive'],['It is _ day of the year!','good','the best'],['This is _ film of the three.','bad','the worst']]
-];
-let mode=0,sceneIndex=0;
-function rules(){
- return notes.map(([heading,c,s,base,comp,sup,ex1,ex2],i)=>{
- const word=mode?'the '+sup:comp;
- const phrase=mode?ex2.replace('the _','<mark>'+word+'</mark>'):ex1.replace('_ than','<mark>'+word+' than</mark>');
- const pattern=base+' → <strong>'+word+'</strong>'+(i===5?'<br>bad → <strong>'+(mode?'the worst':'worse')+'</strong>':'');
- return '<div class="rule"><div><h3>'+heading+'</h3><p>'+(mode?s:c)+'</p></div><div><div class="pattern">'+pattern+'</div><p>'+phrase+'</p></div></div>';
- }).join('');
-}
-function choose(){
- return practice[mode].map(([line,a,b],i)=>'<li>'+line.replace('_','<span>'+[a,b].map((v,k)=>'<button class="choice" aria-pressed="false" data-q="'+i+'" data-k="'+k+'">'+v+'</button>').join('')+'</span>')+'<span role="status" class="result"></span></li>').join('');
-}
-function fill(){
- return gaps[mode].map(([line,adj,answer])=>'<li>'+line.replace('_','<span class="blank"><span hidden>'+answer+'</span></span>')+' <span class="hint">('+adj+')</span></li>').join('');
-}
-function showScene(){
- const scene=scenes[sceneIndex],pairs=mode?scene.top:scene.cues;
- $('scene').innerHTML='<h3>'+scene.title+'</h3>'+figure(scene,3)+'<ol class="questions">'+pairs.map(([cue,solution])=>'<li>'+cue+'<p hidden class="solution">'+solution+'</p></li>').join('')+'</ol><button class="reveal" data-reveal="examples" aria-expanded="false">Show examples</button>';
- document.querySelectorAll('[data-scene]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===sceneIndex)));
-}
-
-function render(){
- const hash=location.hash.slice(1),active=['comparative','superlative'].includes(hash);
- $('home').hidden=false;
- const inBuilder=builder.route(hash);
- const inSpinner=spinner.route(hash);
- if(mcRoute(hash)||inBuilder||inSpinner)return;
- mode=Number(hash==='superlative');
- document.body.classList.toggle('super',!!mode);
- $('menu').hidden=active;$('learn').hidden=!active;
- $('home').hidden=!active;
- $('home').href='#menu';
- $('home').textContent='⬅️ Activities';
- document.querySelectorAll('.switch a').forEach((a,i)=>{if(i===mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(active){
- const name=mode?'Superlative':'Comparative';
- document.title=name+' adjectives · Unit 4';
- const intro=mode?'We use a superlative to compare one person or thing with all the others in a group.':'We use a comparative to compare two people or things.';
- const pattern=mode?'the + short adjective + -est<br>the most + long adjective':'short adjective + -er + than<br>more + long adjective + than';
- const example=mode?'The blue car is <mark>the cheapest</mark>.<br>The yellow car is <mark>the most expensive</mark>.':'The blue car is <mark>cheaper than</mark> the red car.<br>The red car is <mark>more expensive than</mark> the blue car.';
- $('lesson').innerHTML=`
- <section class="sheet lead"><div><h2>${name} adjectives</h2>
- <p>${intro}</p><div class="formula">${pattern}</div>
- <p>${example}</p></div>${figure(scenes[0],mode?3:2)}</section>
- <section id="notes" class="sheet"><h2>Notebook rules</h2><p class="rules-intro">Copy the six rules and one example for each.</p><div class="rules">${rules()}</div></section>
- <section id="practice" class="sheet practice"><h2>Quick practice</h2><p>Choose the correct words.</p><ol class="questions">${choose()}</ol></section>
- <section class="sheet practice"><h2>Fill in the blanks</h2><p>Use the words in brackets. ${mode?'Include <strong>the</strong> in each answer.':'The word <strong>than</strong> is already there.'}</p>
- <ol class="questions gaps">${fill()}</ol><button class="reveal" data-reveal="answers" aria-expanded="false">Show answers</button></section>
- <section class="sheet visual" id="pictures"><h2>Picture practice</h2><p>${mode?'Look at all three. Make two sentences with <b>the</b>.':'Compare the pairs. Make two sentences with <b>than</b>.'}</p>
- <div class="pager">${scenes.map((s,i)=>'<button data-scene="'+i+'">'+(i+1)+'. '+['Cars','Towers','Pencils','Bags'][i]+'</button>').join('')}</div>
- <div id="scene" style="margin-top:22px"></div></section>`;
- showScene()
- }else{document.title='Unit 4 · Grammar Lab';$('lesson').replaceChildren()}
- window.scrollTo(0,0);
-}
-document.addEventListener('click',event=>{
- const b=event.target.closest('button');if(!b||b.disabled)return;
- const d=b.dataset;
- if(d.jump)$(d.jump).scrollIntoView({block:'start'});
- if(d.q!==undefined){
- const li=b.closest('li'),ok=correct[mode][+d.q]===+d.k;
- li.querySelectorAll('.choice').forEach(choice=>{choice.setAttribute('aria-pressed',String(choice===b));choice.classList.toggle('right',choice===b&&ok)});
- li.querySelector('.result').textContent=ok?'✓ '+practice[mode][d.q][0].replace('_',b.textContent):'Try again. Look at rule '+[1,4,5][d.q]+'.';
- }
- if(d.reveal){
- const on=b.getAttribute('aria-expanded')!=='true';
- b.closest('section').querySelectorAll(d.reveal==='answers'?'.blank span':'.solution').forEach(el=>el.hidden=!on);
- b.setAttribute('aria-expanded',String(on));b.textContent=(on?'Hide ':'Show ')+d.reveal;
- }
- if(d.scene!==undefined){sceneIndex=Number(d.scene);showScene()}
-});
-$('size').onclick=()=>{
- const on=document.body.classList.toggle('large');
- $('size').setAttribute('aria-pressed',String(on));$('size').textContent=on?'A− Normal text':'A+ Large text';
-};
-$('full').hidden=!document.fullscreenEnabled;
-$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').hidden=true}};
-document.addEventListener('fullscreenchange',()=>{$('full').textContent=document.fullscreenElement?'Exit full screen':'⛶ Full screen'});
-</script>
-<script src="multiple-choice.js"></script>
-<script src="build.js"></script>
-<script src="spinner.js"></script>
-<script>
-window.addEventListener('hashchange',render);
-render();
-</script>
+<footer>Grade 4 • Unit 4 Grammar Lab</footer>
 </body>
 </html>
