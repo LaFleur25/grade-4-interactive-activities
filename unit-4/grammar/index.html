@@ -18,7 +18,17 @@ button:disabled{cursor:default}
 .wrap{width:min(94%,1210px);margin:auto}
 nav,.row,.switch,.tools,.shortcuts,.pager{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 nav,.row,.pager{justify-content:space-between}
-nav{padding:15px 0;font-size:18px}
+html{scroll-padding-top:68px}
+nav{position:sticky;top:0;z-index:15;justify-content:flex-start;gap:9px;padding:10px 0;font-size:16px;background:#fffffff5;box-shadow:0 0 0 5vw #fffffff5;clip-path:inset(0 -5vw);margin-bottom:14px}
+nav .label{margin-left:auto}
+nav a{display:inline-flex;align-items:center;justify-content:center}
+nav #home{background:#e7efff}
+@media(max-width:760px){nav .label{display:none}nav{font-size:clamp(13px,3.6vw,16px);gap:6px}nav a[href]{padding:9px 8px}}
+@media(prefers-reduced-motion:no-preference){
+ :is(button:not(.tile),a[href]){transition:translate .1s,scale .1s,filter .1s}
+ :is(button:enabled:not(.tile),a[href]):active{translate:0 3px;scale:.975;transition-duration:0s}
+}
+:is(button:enabled,a[href]):active{filter:brightness(.88);box-shadow:inset 0 3px 6px #17294030}
 nav a,nav button,.tool,.pager button,.reveal{background:white;padding:10px 17px;border-radius:14px;min-height:46px;border:1px solid #c3d2df}
 nav a:hover,nav button:hover,.tool:hover,.pager button:hover,.reveal:hover{background:#eef5ff}
 .label{font-size:17px;font-weight:800;letter-spacing:1.4px;color:var(--blue);text-transform:uppercase}
@@ -26,7 +36,7 @@ h1,h2,h3,p{margin:0}
 h1,h2,h3{line-height:1.15;letter-spacing:-.025em}
 h1{font-size:clamp(34px,4.1vw,62px);margin:12px 0 18px}
 h2{font-size:1.29em}
-@media(min-width:1050px){.toolbar{position:sticky;z-index:4;top:0}}
+@media(min-width:1050px){.toolbar{position:sticky;z-index:4;top:68px}}
 h3{font-size:1.06em}
 main{padding-bottom:55px}
 .sheet,.hero{background:#fff;border-radius:26px;box-shadow:0 6px 22px #1937520d;overflow:hidden}
@@ -100,7 +110,7 @@ figcaption b{display:block;color:#804010}
 </head>
 <body>
 <main class="wrap">
-<nav><a id="home" href="../../index.html#units/unit-4">🏠 Activity Labs</a><span class="label">Unit 4 · Grammar Lab</span></nav>
+<nav aria-label="Activity navigation"><a href="../../index.html#units/unit-4">🏠 Activity Labs</a><a id="home" href="#menu" hidden>⬅️ Activities</a><span class="label">Unit 4 · Grammar Lab</span></nav>
 <section id="menu">
 <div class="hero"><article><span class="label">Week 1 · Adjectives</span><h1>Comparatives &amp; Superlatives</h1><p>Which car is bigger? Which car is smaller?</p></article><img src="shop.webp" alt="A bear in a toy shop with two cars of different sizes."></div>
 <div class="sheet activityPanel">
@@ -171,7 +181,10 @@ figcaption b{display:block;color:#804010}
 <p id="wheelClue"></p><strong id="wheelSentence"></strong>
 <div id="wheelOptions" class="wheelActions"></div>
 <div id="wheelFeedback" role="status"></div>
-<div class="wheelActions"><button id="wheelKeep">Keep</button><button id="wheelRemove">Remove</button></div>
+<div class="wheelActions wheelDecisions">
+<button id="wheelKeep"><span aria-hidden="true">🪃</span> Keep</button>
+<button id="wheelRemove"><span aria-hidden="true">👋</span> Remove</button>
+</div>
 </dialog>
 </main>
 <script>
@@ -246,14 +259,16 @@ function showScene(){
 
 function render(){
  const hash=location.hash.slice(1),active=['comparative','superlative'].includes(hash);
+ $('home').hidden=false;
  const inBuilder=builder.route(hash);
  const inSpinner=spinner.route(hash);
  if(mcRoute(hash)||inBuilder||inSpinner)return;
  mode=Number(hash==='superlative');
  document.body.classList.toggle('super',!!mode);
  $('menu').hidden=active;$('learn').hidden=!active;
- $('home').href=active?'#menu':'../../index.html#units/unit-4';
- $('home').textContent=active?'← 🌟 Activities':'🏠 Activity Labs';
+ $('home').hidden=!active;
+ $('home').href='#menu';
+ $('home').textContent='⬅️ Activities';
  document.querySelectorAll('.switch a').forEach((a,i)=>{if(i===mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(active){
  const name=mode?'Superlative':'Comparative';

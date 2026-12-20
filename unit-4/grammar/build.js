@@ -238,7 +238,7 @@ const builder=(()=>{
   if(!menu&&id<0)return false;
   $('menu').hidden=true;$('learn').hidden=true;
   $('home').href=menu?'#menu':'#build';
-  $('home').textContent=menu?'← 🌟 Activities':'← 🧩 All sets';
+  $('home').textContent=menu?'⬅️ Activities':'⬅️ All sets';
   document.body.classList.remove('super');
   if(menu){
    document.title='Build the Sentence · Unit 4';

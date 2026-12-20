@@ -16,7 +16,20 @@
     }
     $('unit-list').append(button);
   }
+  const topics = $('grammar-topics');
+  $('grammar-link').addEventListener('click', event => {
+    if (selectedUnit !== 4 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    topics.showModal();
+  });
+  topics.querySelector('a').addEventListener('click', () => topics.close());
+  topics.addEventListener('click', event => {
+    if (event.target !== topics) return;
+    const r = topics.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) topics.close();
+  });
   function render() {
+    if (topics.open) topics.close();
     const pts = location.hash === '#pts';
     const match = location.hash.match(/^#units\/unit-([1234])$/);
     if (match) selectedUnit = Number(match[1]);
@@ -35,6 +48,8 @@
     });
     $('vocabulary-link').href = 'unit-' + selectedUnit + '/vocabulary/index.html';
     const grammar = $('grammar-link'), available = selectedUnit <= 4;
+    if (selectedUnit === 4) grammar.setAttribute('aria-haspopup', 'dialog');
+    else grammar.removeAttribute('aria-haspopup');
     grammar.classList.toggle('is-unavailable', !available);
     if (available) {
       grammar.href = 'unit-' + selectedUnit + '/grammar/index.html';

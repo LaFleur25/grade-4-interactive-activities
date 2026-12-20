@@ -96,7 +96,7 @@ function summary(s,items){
  const blanks=items.map((_,i)=>i).filter(i=>s.picks[i]===undefined);
  const skipped=blanks.length?'<div class="mcBox"><strong>Skipped questions ('+blanks.length+')</strong><p>Choose a number to answer that question.</p><div class="mcActions">'+blanks.map(i=>'<button data-mc="jump" data-index="'+i+'" aria-label="Question '+(i+1)+'">'+(i+1)+'</button>').join('')+'</div></div>':'';
  return '<h2>'+titles[currentSet]+' · '+score+' / 20</h2><p>'+(blanks.length?score+' correct · '+misses.length+' incorrect · '+blanks.length+' skipped':score===20?'Excellent! You got every question right.':'You finished the set! Check the answers you missed.')+'</p>'+skipped+
- '<div class="mcActions"><a href="#sets">← 🎯 All sets</a>'+(misses.length?'<button data-mc="review" aria-expanded="'+s.review+'">'+(s.review?'Hide review':'Review mistakes ('+misses.length+')')+'</button>':'')+'<button class="go" data-mc="restart">Try again ↻</button></div>'+
+ '<div class="mcActions"><a href="#sets">⬅️ All sets</a>'+(misses.length?'<button data-mc="review" aria-expanded="'+s.review+'">'+(s.review?'Hide review':'Review mistakes ('+misses.length+')')+'</button>':'')+'<button class="go" data-mc="restart">Try again ↻</button></div>'+
  (s.review?'<div class="mcReview">'+misses.map(i=>{
   const q=items[i];
   return '<article><b>Question '+(i+1)+'</b>'+promptHTML(q.q)+'<p class="miss">Your answer: '+q.options[s.picks[i]]+'</p><strong>Correct answer: '+q.options[q.key]+'</strong><p>'+q.why+'</p></article>';
@@ -121,7 +121,7 @@ function mcRoute(hash){
  $('menu').hidden=true;$('learn').hidden=true;
  document.body.classList.remove('super');
  $('home').href=match?'#sets':'#menu';
- $('home').textContent=match?'← 🎯 All sets':'← 🌟 Activities';
+ $('home').textContent=match?'⬅️ All sets':'⬅️ Activities';
  if(match){currentSet=Number(match[1])-1;showQuestion()}else showSets();
  window.scrollTo(0,0);return true;
 }

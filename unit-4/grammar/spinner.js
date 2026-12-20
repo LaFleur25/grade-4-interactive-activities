@@ -46,6 +46,10 @@ const spinner=(()=>{
  ['A rabbit weighs 2 kg, a cat weighs 4 kg and a dog weighs 10 kg.','The rabbit is the ___ of the three.','lightest','heaviest','tallest']
  ]
  ];
+ const icons=[
+  '🚆 🚲 📏 🎒 🌡️ 📝 🎂 🎀 🧩 📚 📦 🥪 🌈 🛍️ 🚗 📖 🎈 🏃 📝 🚪'.split(' '),
+  '🪁 🏃 🌳 🎒 🎂 🏆 ☀️ 🪢 🧩 🚂 🦁 👗 📦 🛒 🌳 🎬 ✏️ 🚙 📖 🐇'.split(' ')
+ ];
  const names=['Comparative','Superlative'];
  const fresh=k=>({pool:questions[k].map((_,i)=>i),last:null});
  const states=questions.map((_,k)=>fresh(k));
@@ -62,7 +66,7 @@ const spinner=(()=>{
   $('learn').hidden=$('menu').hidden=true;
   document.body.classList.remove('super');
   $('home').href=k<0?'#menu':'#games';
-  $('home').textContent=k<0?'← 🌟 Activities':'← 🎡 Spinner';
+  $('home').textContent=k<0?'⬅️ Activities':'⬅️ Spinner';
   document.title=(k<0?'Spinner':names[k]+' Spinner')+' · Unit 4';
   states.forEach((s,i)=>$('pool'+i).textContent=count(s.pool.length));
   if(k>=0)draw();
@@ -86,17 +90,17 @@ const spinner=(()=>{
   $('spinNow').hidden=!n;
   lock(false);
   if(!n)return;
-  const colors=['#ffd36a','#80e3c2','#8dd5ff','#e0beff','#ffaca3'];
+  const colors=['#ffd470','#9edfea','#d2b5f5','#ffaec5','#b8e0b1'];
   const step=360/n;
   disc.style.transition='none';
   disc.style.transform='rotate('+(last===null?0:-(pool.indexOf(last)+.5)*step)+'deg)';
   disc.style.background='conic-gradient('+pool.map((_,i)=>{
    const c=colors[i===n-1&&i%5===0?2:i%5];
-   return c+' '+i*step+'deg '+((i+1)*step-.6)+'deg, white 0 '+(i+1)*step+'deg';
+   return c+' '+i*step+'deg '+(i+1)*step+'deg';
   }).join(',')+')';
   disc.innerHTML=pool.map((id,i)=>{
    const a=(i+.5)*step,r=a*Math.PI/180;
-   return '<b style="left:'+(50+39*Math.sin(r))+'%;top:'+(50-39*Math.cos(r))+'%;transform:translate(-50%,-50%) rotate('+a+'deg)">'+(id+1)+'</b>';
+   return '<b style="left:'+(50+39*Math.sin(r))+'%;top:'+(50-39*Math.cos(r))+'%;transform:translate(-50%,-50%) rotate('+(last===null?0:(pool.indexOf(last)+.5)*step)+'deg)">'+(id+1)+'<i>'+icons[k][id]+'</i></b>';
   }).join('');
  }
  function spin(){
