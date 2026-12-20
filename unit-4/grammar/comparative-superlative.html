@@ -267,7 +267,7 @@ function render(){
  document.body.classList.toggle('super',!!mode);
  $('menu').hidden=active;$('learn').hidden=!active;
 
- $('home').href=active?'#menu':'index.html';
+ $('home').href=active?'#menu':'index.html?v=topics1';
  $('home').textContent=active?'⬅️ Activities':'📚 Grammar Lab';
  document.querySelectorAll('.switch a').forEach((a,i)=>{if(i===mode)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(active){

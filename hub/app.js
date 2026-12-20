@@ -37,7 +37,7 @@
     const grammar = $('grammar-link'), available = selectedUnit <= 4;
     grammar.classList.toggle('is-unavailable', !available);
     if (available) {
-      grammar.href = 'unit-' + selectedUnit + '/grammar/index.html';
+      grammar.href = 'unit-' + selectedUnit + '/grammar/index.html' + (selectedUnit === 4 ? '?v=topics1' : '');
       grammar.removeAttribute('aria-disabled'); grammar.removeAttribute('tabindex');
     } else {
       grammar.removeAttribute('href'); grammar.setAttribute('aria-disabled', 'true'); grammar.tabIndex = -1;
