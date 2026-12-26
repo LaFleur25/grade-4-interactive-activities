@@ -77,7 +77,8 @@ header p{
 }
 .weekgrid{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(2,minmax(0,420px));
+  justify-content:center;
   gap:15px;
   margin-top:20px;
 }
@@ -198,7 +199,10 @@ a.lab-home-link:hover{background:#e1e9f5}a.lab-home-link:focus-visible{outline:3
     <h2>🌟 Choose a Week</h2>
     <p>Choose a week to practise your Unit 4 vocabulary.</p>
 
-<div class="weekgrid" style="grid-template-columns:minmax(0,420px);justify-content:center"><button class="week w1" type="button" onclick="location.href='week1.html'"><span class="new-badge">NEW</span><span class="tag">10 WORDS</span><h3>💰 WEEK 1</h3><b>Everyday Verbs</b><p>Borrow and lend, buy and sell, and more!</p></button></div>
+<div class="weekgrid">
+      <button class="week w1" type="button" onclick="location.href='week1.html'"><span class="tag">10 WORDS</span><h3>💰 WEEK 1</h3><b>Everyday Verbs</b><p>Borrow and lend, buy and sell, and more!</p></button>
+      <button class="week w2" type="button" onclick="location.href='week2.html'"><span class="new-badge">NEW</span><span class="tag">10 WORDS</span><h3>🛍️ WEEK 2</h3><b>Shops and Shopping</b><p>Where can you buy bread, books and toys?</p></button>
+    </div>
   </section>
 </main>
 
