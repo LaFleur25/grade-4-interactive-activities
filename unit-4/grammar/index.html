@@ -7,7 +7,13 @@
 <link rel="icon" href="../../skaya-logo-white-bg-purple-favicon.png">
 <link rel="stylesheet" href="../../shared/navigation.css">
 <link rel="stylesheet" href="../../unit-3/grammar/grammar.css">
-<style>.topic:active{transform:translateY(3px);box-shadow:0 2px 0 #203c591c}</style>
+<style>.topic:active{transform:translateY(3px);box-shadow:0 2px 0 #203c591c}
+.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.topic{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.topic .tag{margin-top:auto}
+.new{position:absolute;top:16px;right:16px;background:#b03162;color:white;padding:4px 10px;border-radius:99px;font-size:13px;font-weight:bold}
+@media(max-width:650px){.topic-grid{grid-template-columns:1fr}}
+</style>
 <script src="../../shared/navigation.js" defer></script>
 <script>
 if (/^#(menu|comparative|superlative|sets|set-[123]|build|build-[a-z-]+|games|spin-comparative|spin-superlative)$/.test(location.hash)) {
@@ -19,18 +25,25 @@ if (/^#(menu|comparative|superlative|sets|set-[123]|build|build-[a-z-]+|games|sp
 <header>
   <span class="badge">COMPASS • UNIT 4</span>
   <h1>Grammar Lab 🚀</h1>
-  <p>Choose a grammar topic and start learning!</p>
+  <p>Choose a part and start learning!</p>
 </header>
 <main class="wrap">
   <section class="panel">
-    <h2>🌟 Unit 4 Topics</h2>
-    <p>Choose the topic you would like to learn.</p>
+    <h2>⚖️ Comparatives &amp; Superlatives</h2>
+    <p>Learn the rules or use them to solve a challenge.</p>
     <div class="topic-grid">
       <a class="topic" href="comparative-superlative.html">
         <span class="topic-icon" aria-hidden="true">⚖️</span>
-        <h3>Comparative and Superlative</h3>
+        <h3>Part 1 · Learn &amp; Practise</h3>
         <p>Compare two things or find the biggest, fastest or best in a group.</p>
-        <span class="tag">Learn &amp; Practise</span>
+        <span class="tag">Open Part 1 →</span>
+      </a>
+      <a class="topic topic-blue" href="challenge.html">
+        <span class="new">NEW</span>
+        <span class="topic-icon" aria-hidden="true">🔍</span>
+        <h3>Part 2 · Challenge Zone</h3>
+        <p>Follow the clues, fix sentences and spin the wheel. Collect stars in six games!</p>
+        <span class="tag">Open Part 2 →</span>
       </a>
     </div>
   </section>
