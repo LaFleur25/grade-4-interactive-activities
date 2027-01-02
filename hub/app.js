@@ -33,7 +33,7 @@
       button.classList.toggle('is-selected', selected);
       button.setAttribute('aria-pressed', String(selected));
     });
-    $('vocabulary-link').href = 'unit-' + selectedUnit + '/vocabulary/index.html' + (selectedUnit === 4 ? '?v=sw415' : '');
+    $('vocabulary-link').href = 'unit-' + selectedUnit + '/vocabulary/index.html' + (selectedUnit === 4 ? '?v=soon416' : '');
     const grammar = $('grammar-link'), available = selectedUnit <= 4;
     grammar.classList.toggle('is-unavailable', !available);
     if (available) {
